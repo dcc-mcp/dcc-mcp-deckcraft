@@ -1,0 +1,12 @@
+Independent DeckCraft adapter candidate
+
+Adapter code and original acceptance geometry: MIT, DCC-MCP contributors.
+
+DeckCraft policy, input admission, MCP SDK session and descriptor-file helpers
+are adapted from MIT DCC-MCP Craft/VectorCraft candidates. Frozen Craft source
+snapshot: a118abb872dd0c91e3512705c19fb8c887e7008f. Later independent EffectCraft
+file-snapshot/public-Core fixes retain the same ownership and private boundary.
+Source reuse is not a runtime dependency or permission to alter frozen Craft.
+
+Official DeckCraft code, font assets, media, dependencies and ArtCraft marks
+retain their own licenses/NOTICE. No application runtime or font is bundled.
