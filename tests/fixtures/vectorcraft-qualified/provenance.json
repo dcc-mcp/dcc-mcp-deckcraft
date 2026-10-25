@@ -1,0 +1,25 @@
+{
+  "source": "Original authored geometry from a completed native VectorCraft interoperability case; producer is not rerun",
+  "license": "MIT; original example geometry with no third-party art/font/media",
+  "official_product_tag": "v0.16.0",
+  "official_source_commit": "10190753ef356ce8de7592626bcb99fd69db467c",
+  "producer_adapter_commit": "2abfae32f22d105f8828fd41445fd19cf7868fad",
+  "producer_cli_sha256": "b46bf73f590e2778021437ebeb0d749aeb7b0b9f60137e789b7ff841a3663c25",
+  "png": {
+    "bytes": 2431,
+    "sha256": "a3c7da85594ac1b08d0b2b7a94fa882e1c69a18e58d2d59cd8d332441dab2d25",
+    "width": 320,
+    "height": 200,
+    "mode": "RGB",
+    "bits_per_channel": 8,
+    "alpha": "none; explicitly opaque authored background",
+    "png_srgb_rendering_intent": 0,
+    "dpi_readback": [
+      72.009,
+      72.009
+    ],
+    "decoded_rgb_sha256": "ed4c85420472dfb241bda46aefcffc37289dc53e949b407d64c981ce01087bda",
+    "icc_ocio_or_scene_linear_verified": false
+  },
+  "scope": "A bounded native PNG fixture, not GUI/ICC/OCIO/all-format coverage"
+}
