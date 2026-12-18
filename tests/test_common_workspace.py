@@ -44,6 +44,20 @@ def test_staging_uses_an_explicit_immutable_copy_and_records_hash(tmp_path):
 
 
 @pytest.mark.skipif(os.name != "posix", reason="descriptor-relative no-follow publication requires POSIX")
+def test_discard_private_removes_staged_copy_and_rejects_traversal(tmp_path):
+    workspace = Workspace(tmp_path)
+    source = tmp_path / "source.png"
+    source.write_bytes(b"invalid png")
+    workspace.stage(source, "staged.png")
+    workspace.discard_private("staged.png")
+    assert not workspace.path("staged.png").exists()
+    # A corrected re-upload under the same name must not hit FileExistsError.
+    workspace.stage(source, "staged.png")
+    with pytest.raises(ValueError):
+        workspace.discard_private("../outside")
+
+
+@pytest.mark.skipif(os.name != "posix", reason="descriptor-relative no-follow publication requires POSIX")
 def test_final_symlinks_are_not_followed_for_input_or_published_output(tmp_path):
     workspace = Workspace(tmp_path)
     source = tmp_path / "source"

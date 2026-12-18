@@ -72,11 +72,17 @@ class NativeSession:
             if suffix not in {".png", ".deckcraft", ".pptx"}:
                 raise ValueError("DeckCraft stages only PNG, .deckcraft or PPTX inputs")
             receipt = self.workspace.stage(Path(source), selected)
-            snapshot = self.workspace.read_private(selected)
-            if suffix == ".png":
-                validate_png_bytes(snapshot)
-            else:
-                validate_presentation_bytes(snapshot, suffix)
+            try:
+                snapshot = self.workspace.read_private(selected)
+                if suffix == ".png":
+                    validate_png_bytes(snapshot)
+                else:
+                    validate_presentation_bytes(snapshot, suffix)
+            except BaseException:
+                # The staged copy is ours (O_EXCL) and failed admission; do not
+                # leave it behind to block a corrected re-upload of the same name.
+                self.workspace.discard_private(selected)
+                raise
             return receipt
 
     def call(self, name, arguments=None):

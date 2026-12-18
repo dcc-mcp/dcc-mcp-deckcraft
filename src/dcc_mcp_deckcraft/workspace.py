@@ -74,6 +74,22 @@ class Workspace:
                 os.close(descriptor)
             os.close(directory)
 
+    def discard_private(self, name: str) -> None:
+        """Remove one staged private artifact after an admission check fails."""
+        require_publication_support()
+        name = logical_name(name)
+        directory = os.open(self.private, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+            try:
+                if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+                    raise ValueError("staged artifact must be a regular file")
+            finally:
+                os.close(descriptor)
+            os.unlink(name, dir_fd=directory)
+        finally:
+            os.close(directory)
+
     def publish_snapshot(self, name: str, data: bytes) -> dict:
         """Publish precisely the bytes admitted by the product validator."""
         require_publication_support()

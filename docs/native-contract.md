@@ -39,7 +39,8 @@ generic scripts/plugins and all-format compatibility remain unverified.
 ## Actual independent PdfCraft consumer
 
 The consumer adapter checkout is pinned to
-`60374134f3d1fcd0365c79b867291f537671654b`; official PdfCraft 0.13.0 CLI SHA is
+`63e2cbd35c5b25a3b79b3fdedfcbd84c0c64fe5d` (v0.3.2, Core `>=0.22.2,<0.23.0`);
+official PdfCraft 0.13.0 CLI SHA is
 `2283260fc06a2cadc32c2836fcdd29ed2996418ab3c03291e01a3d20328d157e`.
 Its real Core MCP Skill executes four native steps: doc_open, doc_info,
 page_render (page 1/72dpi), doc_close. It must report one page; the preview bytes

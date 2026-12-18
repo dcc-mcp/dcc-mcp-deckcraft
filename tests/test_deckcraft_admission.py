@@ -1,4 +1,5 @@
 import json
+import os
 import stat
 import struct
 import sys
@@ -177,6 +178,22 @@ def test_png_admission_retains_the_qualified_input_bytes(tmp_path):
     path.write_bytes(original)
     admission.validate_png_input(path)
     assert path.read_bytes() == original
+
+
+@pytest.mark.skipif(os.name != "posix", reason="descriptor-relative staged publication requires POSIX")
+def test_rejected_stage_input_does_not_leave_a_private_copy(tmp_path):
+    session = NativeSession(SessionConfig(cli=sys.executable, workspace=tmp_path))
+    try:
+        source = tmp_path / "input.png"
+        source.write_bytes(png_bytes(width=2001))  # structurally valid PNG, geometry rejected
+        with pytest.raises(ValueError, match="presentation admission"):
+            session.stage_input(source, "input.png")
+        assert not session.workspace.path("input.png").exists()
+        # A corrected re-upload of the same logical name must succeed.
+        source.write_bytes(png_bytes())
+        session.stage_input(source, "input.png")
+    finally:
+        session.close()
 
 
 @pytest.mark.parametrize("suffix", [".deckcraft", ".pptx"])

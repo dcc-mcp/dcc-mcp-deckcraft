@@ -63,7 +63,7 @@
   "oracle_file_sha256": "e75dd9f1b5c3141fa371895d7ba9c1ec6b94b17e327ca5594ae6bdaaf5a1b53f",
   "source_fixture_sha256": "a3c7da85594ac1b08d0b2b7a94fa882e1c69a18e58d2d59cd8d332441dab2d25",
   "pdfcraft_consumer": {
-    "adapter_source_commit": "60374134f3d1fcd0365c79b867291f537671654b",
+    "adapter_source_commit": "63e2cbd35c5b25a3b79b3fdedfcbd84c0c64fe5d",
     "official_version": "0.13.0",
     "official_cli_sha256": "2283260fc06a2cadc32c2836fcdd29ed2996418ab3c03291e01a3d20328d157e"
   },
